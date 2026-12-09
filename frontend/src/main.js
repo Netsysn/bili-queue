@@ -25,14 +25,17 @@ function renderMessage(target, content, emotes) {
       continue;
     }
     const img = document.createElement('img');
-    img.src = part.url;
     img.alt = part.text;
     img.title = part.text;
     img.referrerPolicy = 'no-referrer';
     img.style.cssText = part.large
       ? 'max-width:56px;max-height:56px;vertical-align:middle;object-fit:contain'
       : 'width:20px;height:20px;vertical-align:middle;object-fit:contain';
+    img.addEventListener('error', () => {
+      img.replaceWith(document.createTextNode(part.text));
+    }, { once: true });
     target.appendChild(img);
+    img.src = part.url;
   }
 }
 
